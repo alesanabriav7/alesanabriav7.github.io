@@ -47,9 +47,9 @@ interface CifroCopy {
 export const cifroCopy: Record<CifroLang, CifroCopy> = {
   en: {
     meta: {
-      title: "Cifro App: Budget Planner & Expense Tracker for iPhone",
+      title: "Cifro: Free iPhone Budget App, No Bank Login Needed",
       description:
-        "Cifro: budget planner and expense tracker for iPhone, with daily spending limits and on-device AI. No bank login, ads, or tracking.",
+        "Know in seconds if your month is on track. Log expenses by typing or voice, get a daily spending limit. Free, no ads, no bank login, no tracking.",
       ogAlt: "Cifro budget planner on iPhone showing whether the month is on track",
     },
     nav: {
@@ -186,9 +186,9 @@ export const cifroCopy: Record<CifroLang, CifroCopy> = {
   },
   es: {
     meta: {
-      title: "Cifro: app de presupuesto para iPhone sin conectar tu banco",
+      title: "Cifro: app gratis de presupuesto para iPhone, sin tu banco",
       description:
-        "Cifro: presupuesto y control de gastos para iPhone, con límite diario e IA en el dispositivo. Sin conectar el banco, sin anuncios y sin rastreo.",
+        "Sabe en segundos si tu mes va bien. Anota gastos escribiendo o con la voz y ten un límite diario. Gratis, sin anuncios, sin conectar el banco.",
       ogAlt: "Cifro, app de presupuesto en iPhone, mostrando si el mes va bien",
     },
     nav: {

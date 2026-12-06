@@ -62,11 +62,11 @@ const wwdc26ImageNode = {
 const personNode = {
   "@type": "Person",
   "@id": personId,
-  name: SITE_NAME,
+  name: "Alejandro Sanabria Villescas",
   givenName: "Alejandro",
   familyName: "Sanabria",
   additionalName: "Villescas",
-  alternateName: ["Alejandro Sanabria Villescas", SITE_HANDLE, "alesanabriav7"],
+  alternateName: [SITE_NAME, "Ale Sanabria", SITE_HANDLE, "alesanabriav7"],
   url: `${SITE_URL}/`,
   image: [personImageNode, wwdc26ImageNode],
   jobTitle: "Forward Deployed Engineer",
@@ -78,6 +78,7 @@ const personNode = {
   description:
     "Forward Deployed Engineer at Wonderful. Before that, led mobile engineering at Platzi (iOS and Android) and co-founded Brand Spa. Building software since 2012.",
   disambiguatingDescription: "Alejandro Sanabria Villescas, also known as alesanabriav: software engineer in Bogotá, creator of Cifro and developer tools.",
+  address: { "@type": "PostalAddress", addressLocality: "Bogotá", addressCountry: "CO" },
   homeLocation: {
     "@type": "Place",
     name: "Bogotá, Colombia",

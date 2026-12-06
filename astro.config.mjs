@@ -90,7 +90,7 @@ export default defineConfig({
         }
         return item;
       },
-      filter: (page) => !["/privacy/", "/cifro/privacy/"].includes(new URL(page).pathname),
+      filter: (page) => new URL(page).pathname !== "/cifro/privacy/",
     }),
   ],
 });

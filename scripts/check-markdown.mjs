@@ -43,10 +43,10 @@ for (const [path, target] of legacyProfileRedirects) {
 }
 const queryRedirect = await get('/es/sobre-mi?ref=seo%2Fa', 'text/html', noAsset);
 assert.equal(queryRedirect.status, 301);
-assert.equal(queryRedirect.headers.get('Location'), `${origin}/es/?ref=seo%2Fa#about`);
+assert.equal(queryRedirect.headers.get('Location'), `${origin}/es/?ref=seo%2Fa`);
 for (const [host, path, target] of [
-  ['https://www.alesanabriav.com', '/es/trabajo/?ref=alias', `${origin}/es/?ref=alias#work`],
-  ['http://www.alejandrosanabria.com', '/work', `${origin}/#work`],
+  ['https://www.alesanabriav.com', '/es/trabajo/?ref=alias', `${origin}/es/?ref=alias`],
+  ['http://www.alejandrosanabria.com', '/work', `${origin}/`],
 ]) {
   const response = await getUrl(`${host}${path}`, 'text/html', noAsset);
   assert.equal(response.status, 301, `${host}${path}`);
