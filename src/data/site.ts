@@ -62,11 +62,11 @@ const wwdc26ImageNode = {
 const personNode = {
   "@type": "Person",
   "@id": personId,
-  name: SITE_NAME,
+  name: FULL_NAME,
   givenName: "Alejandro",
   familyName: "Sanabria",
   additionalName: "Villescas",
-  alternateName: ["Alejandro Sanabria Villescas", SITE_HANDLE, "alesanabriav7"],
+  alternateName: [SITE_NAME, SITE_HANDLE, "alesanabriav7"],
   url: `${SITE_URL}/`,
   image: [personImageNode, wwdc26ImageNode],
   jobTitle: "Forward Deployed Engineer",
