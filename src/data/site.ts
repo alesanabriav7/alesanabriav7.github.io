@@ -77,7 +77,8 @@ const personNode = {
   ],
   description:
     "Forward Deployed Engineer at Wonderful. Before that, led mobile engineering at Platzi (iOS and Android) and co-founded Brand Spa. Building software since 2012.",
-  disambiguatingDescription: "Alejandro Sanabria Villescas, also known as alesanabriav: software engineer in Bogotá, creator of Cifro and developer tools.",
+  disambiguatingDescription: "Alejandro Sanabria Villescas (alesanabriav): software engineer in Bogotá, Colombia; Forward Deployed Engineer at Wonderful, formerly iOS and Android lead at Platzi, co-founder of Brand Spa and creator of the Cifro iPhone app.",
+  knowsLanguage: ["es", "en"],
   homeLocation: {
     "@type": "Place",
     name: "Bogotá, Colombia",
@@ -108,7 +109,7 @@ const personNodeEs = {
   image: [personImageNode, { ...wwdc26ImageNode, caption: "Alejandro Sanabria en WWDC26, Apple Park" }],
   description:
     "Forward Deployed Engineer en Wonderful. Antes lideré ingeniería mobile en Platzi (iOS y Android) y cofundé Brand Spa. Construyo software desde 2012.",
-  disambiguatingDescription: "Alejandro Sanabria Villescas, también conocido como alesanabriav: ingeniero de software en Bogotá, creador de Cifro y herramientas para desarrolladores.",
+  disambiguatingDescription: "Alejandro Sanabria Villescas (alesanabriav): ingeniero de software en Bogotá, Colombia; Forward Deployed Engineer en Wonderful, antes líder de iOS y Android en Platzi, cofundador de Brand Spa y creador de la app Cifro para iPhone.",
 };
 
 export function personNodeFor(lang: "en" | "es" = "en") {
