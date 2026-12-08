@@ -41,6 +41,8 @@ interface Props {
   alternates?: { hreflang: string; href: string }[];
   appStoreId?: string;
   breadcrumbs?: Crumb[];
+  /** Error page: no canonical URL, og:url or structured data. */
+  notFound?: boolean;
   /** Preload the Cifro hero background (a CSS image the browser would otherwise find late). */
   preloadCifroHero?: boolean;
 }
@@ -60,6 +62,7 @@ const {
   alternates = [],
   appStoreId,
   breadcrumbs,
+  notFound = false,
   preloadCifroHero = false,
 } = Astro.props;
 const isCifro = variant === "cifro";
@@ -81,7 +84,7 @@ const imageUrl = absoluteUrl(image);
 const metadataSiteName = isCifro ? "Cifro" : FULL_NAME;
 
 const extraNodes = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const identityNodes = isCifro ? [] : [personNodeFor(lang), websiteNode, cifroAppNode];
+const identityNodes = isCifro || notFound ? [] : [personNodeFor(lang), websiteNode, cifroAppNode];
 const pageNodes = breadcrumbs && !noindex ? webPageNodes(canonical, fullTitle, description, breadcrumbs, lang) : [];
 const structuredDataNodes = [...identityNodes, ...pageNodes, ...extraNodes];
 const structuredDataJson = structuredDataNodes.length > 0
@@ -101,7 +104,7 @@ const structuredDataJson = structuredDataNodes.length > 0
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content={isCifro ? "#f2f2f7" : "#ffffff"} />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content={isCifro ? "#000000" : "#0b0b0b"} />
-    <link rel="canonical" href={canonical} />
+    {!notFound && <link rel="canonical" href={canonical} />}
     {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.hreflang} href={absoluteUrl(alternate.href)} />)}
     {appStoreId && <meta name="apple-itunes-app" content={`app-id=${appStoreId}`} />}
     {preloadCifroHero && <link rel="preload" as="image" type="image/webp" href="/cifro/v1.1/hero-bg-1200.webp" media="(max-width: 744px)" fetchpriority="high" />}
@@ -113,7 +116,7 @@ const structuredDataJson = structuredDataNodes.length > 0
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!notFound && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />

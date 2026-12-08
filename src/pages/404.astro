@@ -4,7 +4,7 @@ import Button from "../components/ui/Button.astro";
 import PageTitle from "../components/ui/PageTitle.astro";
 ---
 
-<BaseLayout title="Page not found" description="The requested page was not found." noindex={true}>
+<BaseLayout title="Page not found" description="The requested page was not found." noindex={true} notFound>
   <PageTitle eyebrow="404" title="That page isn't here.">The link may be outdated, or the page has moved.</PageTitle>
   <div class="container"><div class="btn-row"><Button href="/">Go home</Button></div></div>
 </BaseLayout>

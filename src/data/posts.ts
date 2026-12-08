@@ -3,6 +3,7 @@ export interface Post {
   title: string;
   description: string;
   datePublished: string;
+  dateModified?: string;
   lang: "es" | "en";
   minutes: number;
   tags: string[];
@@ -15,6 +16,7 @@ export const posts: Post[] = [
     description:
       "Cómo uso un equipo de bots para resolver trámites, organizar viajes y seguir pendientes, con ejemplos de lo que ya hizo y lo que todavía tengo que revisar.",
     datePublished: "2026-10-29",
+    dateModified: "2026-12-08",
     lang: "es",
     minutes: 8,
     tags: ["Grok Bot", "Asistentes de IA", "Agentes de IA"],

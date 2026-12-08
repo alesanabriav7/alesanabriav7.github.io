@@ -11,15 +11,16 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = home[lang];
-const s = ui[lang].sections;
+const nav = ui[lang].nav;
+const contactHeading = ui[lang].nav.connect;
 const p = paths[lang];
 const latestPosts = sortedPosts().slice(0, 3);
 const [cifro, ...tools] = projects[lang];
 const roles = experience[lang];
 const photoAlt = lang === "es" ? "Retrato de Alejandro Sanabria Villescas" : "Portrait of Alejandro Sanabria Villescas";
 const copy = lang === "es"
-  ? { appStore: "Ver en App Store", writing: "Publicaciones", inSpanish: "En español", about: "Sobre mí", tools: "Las herramientas que uso para publicarla" }
-  : { appStore: "View on the App Store", writing: "Writing", inSpanish: "In Spanish", about: "About me", tools: "The tools I use to ship it" };
+  ? { appStore: "Ver en App Store", inSpanish: "En español", about: "Sobre mí", tools: "Las herramientas que uso para publicarla" }
+  : { appStore: "View on the App Store", inSpanish: "In Spanish", about: "About me", tools: "The tools I use to ship it" };
 const otherLanguage = alternatesFor("home").find((alternate) => alternate.hreflang === (lang === "es" ? "en" : "es"));
 
 const profileJsonLd = {
@@ -59,16 +60,16 @@ const wwdcSizes = "(max-width: 744px) calc(100vw - 40px), 720px";
     </header>
 
     <nav class="editorial-index" aria-label={lang === "es" ? "Índice de esta página" : "On this page"}>
-      <a class="editorial-link" href="#work">{lang === "es" ? "Experiencia" : "Experience"}</a><span aria-hidden="true"> · </span>
-      <a class="editorial-link" href="#projects">{lang === "es" ? "Proyectos" : "Projects"}</a><span aria-hidden="true"> · </span>
-      <a class="editorial-link" href="#blog">{copy.writing}</a>
+      <a class="editorial-link" href="#work">{nav.work}</a><span aria-hidden="true"> · </span>
+      <a class="editorial-link" href="#projects">{nav.projects}</a><span aria-hidden="true"> · </span>
+      <a class="editorial-link" href="#blog">{nav.blog}</a>
     </nav>
 
     <section class="editorial-section" id="work" aria-label={lang === "es" ? "Experiencia profesional" : "Professional experience"}>
       <p class="editorial-history">{lang === "es" ? "Trabajo en tecnología desde 2012. Empecé en frontend y después construí y lideré productos web y móviles, con iOS y Android nativos en el centro de mi trabajo." : "I’ve worked in technology since 2012. I started in frontend, then built and led web and mobile products, with native iOS and Android at the core of my work."}</p>
-      {roles.map((role, index) => (
+      {roles.map((role) => (
         <article class="editorial-story">
-          <h2>{lang === "es" ? ["En Wonderful", "Antes, en Platzi", "En Brand Spa"][index] : ["At Wonderful", "Before that, at Platzi", "At Brand Spa"][index]}</h2>
+          <h2>{role.heading}</h2>
           <p class="editorial-story__meta">{role.meta}</p>
           <p>{role.body}</p>
         </article>
@@ -95,7 +96,7 @@ const wwdcSizes = "(max-width: 744px) calc(100vw - 40px), 720px";
       <ul class="editorial-tool-list">
         {tools.map((tool) => (
           <li>
-            <h3>{tool.title} <span>{tool.meta}</span></h3>
+            <h4>{tool.title} <span>{tool.meta}</span></h4>
             <p>{tool.text}</p>
             <p class="editorial-links">
               {tool.links.map((link, index, links) => (
@@ -109,7 +110,7 @@ const wwdcSizes = "(max-width: 744px) calc(100vw - 40px), 720px";
 
     {latestPosts.length > 0 && (
       <section class="editorial-section" id="blog" aria-labelledby="blog-heading">
-        <h2 id="blog-heading">{copy.writing}</h2>
+        <h2 id="blog-heading">{nav.blog}</h2>
         <ul class="editorial-posts">
           {latestPosts.map((post) => (
             <li><a class="editorial-link" href={postPath(post.slug)}>{post.title}</a><span>{formatPostDate(post.datePublished, lang)}{post.lang !== lang && ` · ${copy.inSpanish}`}</span></li>
@@ -138,7 +139,7 @@ const wwdcSizes = "(max-width: 744px) calc(100vw - 40px), 720px";
     </section>
 
     <section class="editorial-section editorial-contact" id="contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading">{s.contact}</h2>
+      <h2 id="contact-heading">{contactHeading}</h2>
       <p>{t.contact}</p>
       <p>{t.profiles.map((profile) => (
         <><a class="editorial-link" href={profile.href} target="_blank" rel="me noopener noreferrer">{profile.label}</a><span aria-hidden="true"> · </span></>

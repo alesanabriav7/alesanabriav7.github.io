@@ -10,7 +10,7 @@
     "check": "astro check",
     "check:markdown": "node scripts/check-markdown.mjs",
     "submit:indexnow": "node scripts/submit-indexnow.mjs",
-    "check:lint": "oxlint --deny curly --deny-warnings src/data/*.ts src/pages/*.ts src/components/ui/types.ts",
+    "check:lint": "oxlint --deny curly --deny-warnings src/data/*.ts src/pages/*.ts",
     "check:types": "tsc --noEmit -p tsconfig.json",
     "check:unused": "knip --no-progress"
   },

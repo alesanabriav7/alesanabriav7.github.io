@@ -11,26 +11,22 @@ const hreflangPairs = [
   ["/cifro/", "/cifro/es/"],
 ];
 
-// Extra sources whose content renders into a page (besides the page file itself).
-const profilePhotos = [
-  "public/alejandro-sanabria-villescas.jpg",
-  "public/alejandro-sanabria-wwdc26.jpg",
-];
+// Files whose content renders into each page's main content, besides the page file itself.
+// Shared chrome (layout, nav, footer, site-wide JSON-LD in src/data/site.ts) is left out on purpose:
+// a boilerplate change is not a content change, and bumping every lastmod at once teaches Google to ignore it.
 const homeSources = [
   "src/components/pages/HomePage.astro",
   "src/data/profile.ts",
   "src/data/posts.ts",
-  ...profilePhotos,
+  "public/images/alejandro-sanabria-villescas-192.webp",
   "public/images/wwdc26-1600.webp",
-  "public/images/wwdc26-900.webp",
-  "public/images/apple-park-portrait-1000.webp",
-  "public/images/apple-park-portrait-600.webp",
 ];
+const cifroSources = ["src/components/CifroLanding.astro", "src/data/cifro.ts"];
 const extraSources = {
   "/": homeSources,
   "/es/": homeSources,
-  "/cifro/": ["src/components/CifroLanding.astro", "src/data/cifro.ts"],
-  "/cifro/es/": ["src/components/CifroLanding.astro", "src/data/cifro.ts"],
+  "/cifro/": cifroSources,
+  "/cifro/es/": cifroSources,
   "/cifro/support/": ["src/data/cifro.ts"],
   "/blog/grok-bot-casos-reales/": ["src/data/posts.ts"],
 };
@@ -38,12 +34,7 @@ const extraSources = {
 function pageSources(path) {
   const base = path === "/" ? "src/pages/index" : `src/pages${path.replace(/\/$/, "")}`;
   const candidates = [`${base}/index.astro`, `${base}.astro`];
-  return [
-    ...candidates.filter((file) => existsSync(file)),
-    "src/data/site.ts",
-    "public/alejandro-sanabria.jpg",
-    ...(extraSources[path] ?? []),
-  ];
+  return [...candidates.filter((file) => existsSync(file)), ...(extraSources[path] ?? [])];
 }
 
 // lastmod = date of the last commit that touched the page's own content, not the build time.
@@ -81,11 +72,17 @@ export default defineConfig({
           ];
         }
 
-        if (["/", "/es/"].includes(path)) {
+        // Only images the page actually shows or names as the Person image in its JSON-LD.
+        if (path === "/") {
           item.img = [
-            { url: `${SITE}/alejandro-sanabria-villescas.jpg`, caption: "Alejandro Sanabria" },
-            { url: `${SITE}/alejandro-sanabria.jpg`, caption: "Alejandro Sanabria" },
+            { url: `${SITE}/alejandro-sanabria-villescas.jpg`, caption: "Portrait of Alejandro Sanabria Villescas" },
             { url: `${SITE}/images/wwdc26-1600.webp`, caption: "Alejandro Sanabria Villescas at WWDC26, Apple Park" },
+          ];
+        }
+        if (path === "/es/") {
+          item.img = [
+            { url: `${SITE}/alejandro-sanabria-villescas.jpg`, caption: "Retrato de Alejandro Sanabria Villescas" },
+            { url: `${SITE}/images/wwdc26-1600.webp`, caption: "Alejandro Sanabria Villescas en la WWDC26, en Apple Park" },
           ];
         }
         return item;

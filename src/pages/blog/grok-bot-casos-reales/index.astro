@@ -22,7 +22,7 @@ const postJsonLd = {
   description: post.description,
   inLanguage: "es",
   datePublished: post.datePublished,
-  dateModified: post.datePublished,
+  dateModified: post.dateModified ?? post.datePublished,
   image: absoluteUrl(DEFAULT_IMAGE),
   author: { "@id": personId },
   publisher: { "@id": personId },
@@ -54,8 +54,8 @@ const postJsonLd = {
     <h2>Tres intentos antes de dar con el bueno</h2>
     <h3>OpenClaw: mucha potencia, pero el que trabajaba era yo</h3>
     <p>Arranqué con OpenClaw. La idea me encantaba, pero se rompía a cada rato. Terminaba debuggeando, actualizando y cuidando al asistente, y me quitaba más tiempo del que me ahorraba.</p>
-    <h3>Hermes de Nous: listo y estable, pero más para código que para mi día a día</h3>
-    <p>Luego me pasé a Hermes, corriendo 24/7 en una Mac M3. Como tenía el plan de USD 100 de Codex, me rendía muy bien y le pedía tareas de código. Era inteligente y mucho más estable. El problema: por más ajustes que le hice, funcionaba mejor como una herramienta para tareas de código que como mi asistente del día a día. Siempre quedaba algo a medias y me tocaba decirle cómo terminarlo.</p>
+    <h3>Hermes Agent de Nous Research: listo y estable, pero más para código que para mi día a día</h3>
+    <p>Luego me pasé a Hermes Agent, corriendo 24/7 en una Mac M3. Como tenía el plan de USD 100 de Codex, me rendía muy bien y le pedía tareas de código. Era inteligente y mucho más estable. El problema: por más ajustes que le hice, funcionaba mejor como una herramienta para tareas de código que como mi asistente del día a día. Siempre quedaba algo a medias y me tocaba decirle cómo terminarlo.</p>
     <h3>Grok Bot: aquí sí</h3>
     <p>Con Grok Bot cambió el chip. Va directo, ejecuta y muy pocas veces deja algo sin hacer.</p>
 
@@ -64,7 +64,7 @@ const postJsonLd = {
     <ul>
       <li>Un <strong>jefe de gabinete</strong>, que recibe todo lo que le pido y lo reparte.</li>
       <li><strong>Ploutos</strong>, para mis finanzas.</li>
-      <li><strong>Hermes</strong>, mi bot de viajes y millas en Grok Bot.</li>
+      <li><strong>Hermes</strong>, mi bot de viajes y millas en Grok Bot (no es el Hermes Agent de antes).</li>
       <li><strong>Asclepius</strong>, para la salud.</li>
       <li>Y otros para compras, cine, inglés, noticias de X y hasta mis drops de Pokémon.</li>
     </ul>
