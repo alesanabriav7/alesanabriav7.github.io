@@ -7,7 +7,7 @@ export const SITE_HANDLE = "alesanabriav";
 export const DEFAULT_IMAGE = "/alejandro-sanabria.jpg";
 export const DEFAULT_IMAGE_ALT = "Alejandro Sanabria Villescas at WWDC26 in Apple Park";
 export const DEFAULT_IMAGE_ALT_ES = "Alejandro Sanabria Villescas en WWDC26, Apple Park";
-const PERSON_PHOTO = "/alejandro-sanabria-villescas.jpg?v=20261104";
+const PERSON_PHOTO = "/alejandro-sanabria-villescas.jpg";
 
 export const profileLinks = {
   linkedin: "https://www.linkedin.com/in/alesanabriav/",
