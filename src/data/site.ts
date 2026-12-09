@@ -70,10 +70,22 @@ const personNode = {
   url: `${SITE_URL}/`,
   image: [personImageNode, wwdc26ImageNode],
   jobTitle: "Forward Deployed Engineer",
-  worksFor: { "@type": "Organization", name: "Wonderful", url: "https://wonderful.ai" },
+  worksFor: {
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#org-wonderful`,
+    name: "Wonderful",
+    url: "https://www.wonderful.ai/",
+    sameAs: ["https://www.wikidata.org/wiki/Q139892015", "https://www.linkedin.com/company/wonderfulai/"],
+  },
   alumniOf: [
-    { "@type": "Organization", name: "Brand Spa" },
-    { "@type": "Organization", name: "Platzi", url: "https://platzi.com" },
+    { "@type": "Organization", "@id": `${SITE_URL}/#org-brandspa`, name: "Brand Spa" },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#org-platzi`,
+      name: "Platzi",
+      url: "https://platzi.com/",
+      sameAs: ["https://www.wikidata.org/wiki/Q81939639"],
+    },
   ],
   description:
     "Forward Deployed Engineer at Wonderful. Before that, led mobile engineering at Platzi (iOS and Android) and co-founded Brand Spa. Building software since 2012.",
